@@ -5,10 +5,25 @@ import Layout from '../../components/Layout';
 import CyberButton from '../../components/CyberButton';
 import TerminalWindow from '../../components/TerminalWindow';
 
+type ScanResults = {
+  fileName: string;
+  fileSize: number;
+  fileType: string;
+  isValid: boolean;
+  isCorrupt: boolean;
+  scanTime: string;
+  details: {
+    entropy: number;
+    signatures: number;
+    checksum: string;
+    structure: string;
+  };
+};
+
 export default function ScannerPage() {
   const [isScanning, setIsScanning] = useState(false);
-  const [scanResults, setScanResults] = useState(null);
-  const [uploadedFile, setUploadedFile] = useState(null);
+  const [scanResults, setScanResults] = useState<ScanResults | null>(null);
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [scanProgress, setScanProgress] = useState(0);
 
   const handleFileUpload = (event: any) => {
@@ -83,9 +98,12 @@ export default function ScannerPage() {
                     className="hidden"
                     id="file-upload"
                   />
-                  <label htmlFor="file-upload">
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById('file-upload')?.click()}
+                  >
                     <CyberButton>BROWSE FILES</CyberButton>
-                  </label>
+                  </button>
                 </div>
 
                 {uploadedFile && (

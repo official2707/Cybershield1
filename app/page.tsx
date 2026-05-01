@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Layout from '../components/Layout';
 import CyberButton from '../components/CyberButton';
 import GlitchText from '../components/GlitchText';
@@ -8,6 +9,7 @@ import TerminalWindow from '../components/TerminalWindow';
 import StatusIndicator from '../components/StatusIndicator';
 
 export default function Dashboard() {
+  const router = useRouter();
   const [isDetecting, setIsDetecting] = useState(false);
   const [systemStatus, setSystemStatus] = useState('online');
   const [threatLevel, setThreatLevel] = useState('low');
@@ -51,18 +53,8 @@ export default function Dashboard() {
   }, []);
 
   const handleStartDetection = () => {
-    setIsDetecting(true);
-    setTerminalOutput(prev => [...prev, '> Starting enhanced DDoS detection...']);
-    
-    setTimeout(() => {
-      setTerminalOutput(prev => [...prev, '> Deep learning models activated']);
-      setThreatLevel('medium');
-    }, 1000);
-    
-    setTimeout(() => {
-      setTerminalOutput(prev => [...prev, '> Real-time analysis in progress...']);
-      setIsDetecting(false);
-    }, 3000);
+    // Navigate to the dedicated upload page so user can select a file
+    router.push('/upload');
   };
 
   return (
@@ -87,13 +79,15 @@ export default function Dashboard() {
                 >
                   {isDetecting ? 'DETECTING...' : 'START DETECTION'}
                 </CyberButton>
-                <CyberButton variant="secondary" size="lg">
+                <CyberButton variant="secondary" size="lg" onClick={() => router.push('/reports')}>
                   VIEW REPORTS
                 </CyberButton>
               </div>
             </div>
           </div>
         </div>
+
+
 
         {/* System Status Grid */}
         <div className="max-w-7xl mx-auto px-6 py-12">
@@ -139,7 +133,7 @@ export default function Dashboard() {
             </TerminalWindow>
 
             {/* Traffic Chart Placeholder */}
-            <div className="bg-black/90 border border-cyan-400/50 rounded-lg p-6 h-96">
+            <div className="bg-black/90 border border-cyan-400/50 rounded-lg p-6 pb-12 h-96">
               <h3 className="text-xl font-bold text-cyan-400 mb-4">Network Traffic Analysis</h3>
               <div className="h-64 bg-gray-900/50 rounded-lg p-4 relative overflow-hidden">
                 <div className="absolute inset-0 flex items-end justify-around px-4 pb-4">
@@ -165,21 +159,20 @@ export default function Dashboard() {
                     </div>
                   ))}
                 </div>
-                <div className="absolute bottom-4 right-4 text-sm text-cyan-400">
-                  <div className="flex items-center space-x-4">
-                    <div className="flex items-center space-x-1">
-                      <div className="w-3 h-3 bg-green-400 rounded"></div>
-                      <span>Normal</span>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <div className="w-3 h-3 bg-yellow-400 rounded"></div>
-                      <span>Suspicious</span>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <div className="w-3 h-3 bg-red-400 rounded"></div>
-                      <span>Blocked</span>
-                    </div>
-                  </div>
+              </div>
+              {/* Legend moved below chart to avoid overlap with time labels */}
+              <div className="mt-4 flex flex-wrap items-center justify-end text-cyan-400 text-xs gap-4">
+                <div className="flex items-center space-x-2">
+                  <div className="w-3 h-3 bg-green-400 rounded"></div>
+                  <span>Normal</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-3 h-3 bg-yellow-400 rounded"></div>
+                  <span>Suspicious</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-3 h-3 bg-red-400 rounded"></div>
+                  <span>Blocked</span>
                 </div>
               </div>
             </div>

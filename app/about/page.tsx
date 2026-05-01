@@ -166,7 +166,7 @@ export default function AboutPage() {
                 <div className="text-cyan-300">Threats Blocked</div>
               </div>
               <div className="text-center p-4 bg-gray-900/50 rounded-lg">
-                <div className="text-3xl font-bold text-pink-500 mb-2">< 50ms</div>
+                <div className="text-3xl font-bold text-pink-500 mb-2">&lt; 50ms</div>
                 <div className="text-cyan-300">Response Time</div>
               </div>
               <div className="text-center p-4 bg-gray-900/50 rounded-lg">

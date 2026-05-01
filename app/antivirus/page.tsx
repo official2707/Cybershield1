@@ -5,10 +5,20 @@ import Layout from '../../components/Layout';
 import CyberButton from '../../components/CyberButton';
 import TerminalWindow from '../../components/TerminalWindow';
 
+type Threat = {
+  id: number;
+  name: string;
+  type: string;
+  severity: string;
+  location: string;
+  status: string;
+  action: string;
+};
+
 export default function AntivirusPage() {
   const [isScanning, setIsScanning] = useState(false);
   const [scanProgress, setScanProgress] = useState(0);
-  const [threatsFound, setThreatsFound] = useState([]);
+  const [threatsFound, setThreatsFound] = useState<Threat[]>([]);
   const [systemStats, setSystemStats] = useState({
     filesScanned: 0,
     threatsDetected: 0,

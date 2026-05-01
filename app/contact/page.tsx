@@ -153,7 +153,6 @@ export default function ContactPage() {
                   </div>
 
                   <CyberButton
-                    type="submit"
                     disabled={isSubmitting || formData.message.length > 500}
                     className="w-full"
                   >
