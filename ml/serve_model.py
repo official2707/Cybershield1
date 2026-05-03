@@ -101,6 +101,17 @@ except Exception:
     encoders = None
 
 
+@app.get('/health')
+def health_check():
+    """Health check endpoint for container orchestration (GCP Cloud Run, GKE, etc.)"""
+    return {
+        "status": "healthy",
+        "model_loaded": model is not None,
+        "encoders_loaded": encoders is not None,
+        "service": "cybershield-ml"
+    }
+
+
 def _preprocess_df(df: pd.DataFrame) -> pd.DataFrame:
     # Drop label column if it exists (from uploaded CSV files)
     if 'label' in df.columns:

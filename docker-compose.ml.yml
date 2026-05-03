@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  ml-model:
+    build:
+      context: .
+      dockerfile: Dockerfile.ml
+    container_name: cybershield-ml
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - PORT=8000
+    volumes:
+      # Mount the ml directory for development
+      - ./ml:/app
+      # Persist model artifacts
+      - ./ml/model_artifacts:/app/model_artifacts
+      # Persist uploads
+      - ./ml/uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - cybershield-network
+
+  # Optional: MongoDB for persistent report storage
+  mongodb:
+    image: mongo:6.0-latest
+    container_name: cybershield-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+    networks:
+      - cybershield-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  cybershield-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+
+# Usage:
+# docker-compose up                    # Start all services
+# docker-compose up -d                 # Start in detached mode
+# docker-compose logs -f               # View logs
+# docker-compose logs -f ml-model      # View ML model logs
+# docker-compose exec ml-model bash    # Access container shell
+# docker-compose down                  # Stop all services
+# docker-compose down -v               # Stop and remove volumes
